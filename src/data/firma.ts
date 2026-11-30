@@ -8,6 +8,7 @@ export const firma = {
   nip: null as string | null,
   telefon: null as string | null,
   email: null as string | null,
+  politykaPrywatnosci: null as string | null,
   // Adres usługi przyjmującej formularz (np. Formspree, własny endpoint).
   formularz: null as string | null,
 };

@@ -66,8 +66,11 @@ import { flota, cennik } from "../data/flota";
 
     type Okres = { od: string; do: string };
     let rezerwacje: Record<string, Okres[]> = {};
-    let blad = false;
-    let auto = tabs[0]?.dataset.auto ?? "";
+    let stanRezerwacji: "ladowanie" | "gotowe" | "blad" = "ladowanie";
+    const wybraneAuto = new URLSearchParams(location.search).get("auto");
+    const aktywnaKarta = tabs.find((t) => t.dataset.auto === wybraneAuto) ?? tabs[0];
+    let auto = aktywnaKarta?.dataset.auto ?? "";
+    tabs.forEach((t) => t.setAttribute("aria-checked", t === aktywnaKarta ? "true" : "false"));
     let start: string | null = null;
     let end: string | null = null;
     const today = new Date();
@@ -125,9 +128,11 @@ import { flota, cennik } from "../data/flota";
         if (start && s === start) b.classList.add("edge");
         if (end && s === end) b.classList.add("edge");
         if (start && end && s > start && s < end) b.classList.add("in");
-        b.disabled = past || isBooked;
+        const gotowe = stanRezerwacji === "gotowe";
+        b.disabled = !gotowe || past || isBooked;
         b.setAttribute("aria-pressed", start === s || end === s || (start && end && s > start && s < end) ? "true" : "false");
-        b.setAttribute("aria-label", `${fmt(s)}, ${isBooked ? "zarezerwowany" : past ? "dzień miniony" : "wolny"}`);
+        const dostepnosc = isBooked ? "zarezerwowany" : past ? "dzień miniony" : gotowe ? "wolny" : "brak danych o dostępności";
+        b.setAttribute("aria-label", `${fmt(s)}, ${dostepnosc}`);
         grid.append(b);
       }
       wrap.append(grid);
@@ -140,7 +145,9 @@ import { flota, cennik } from "../data/flota";
       label.textContent = `${MIES[view.getMonth()]} – ${MIES[next.getMonth()]} ${next.getFullYear()}`;
       root.querySelector<HTMLButtonElement>("[data-prev]")!.disabled =
         view.getFullYear() === today.getFullYear() && view.getMonth() === today.getMonth();
-      if (blad) {
+      if (stanRezerwacji === "ladowanie") {
+        summary.textContent = "Wczytujemy dostępność samochodów…";
+      } else if (stanRezerwacji === "blad") {
         summary.textContent = "Nie udało się wczytać rezerwacji. Zapytaj o termin w formularzu poniżej.";
       } else if (start && end) {
         const n = days(start, end);
@@ -150,7 +157,7 @@ import { flota, cennik } from "../data/flota";
       } else {
         summary.textContent = "Wybierz pierwszy dzień najmu.";
       }
-      ask.disabled = !(start && end);
+      ask.disabled = stanRezerwacji !== "gotowe" || !(start && end);
     }
 
     monthsEl.addEventListener("click", (e) => {
@@ -208,10 +215,14 @@ import { flota, cennik } from "../data/flota";
     fetch("/rezerwacje.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d) => {
+        if (!d || !tabs.every((t) => Array.isArray(d[t.dataset.auto ?? ""]))) {
+          throw new Error("Brak listy rezerwacji dla samochodu");
+        }
         rezerwacje = d;
+        stanRezerwacji = "gotowe";
       })
       .catch(() => {
-        blad = true;
+        stanRezerwacji = "blad";
       })
       .finally(render);
     render();

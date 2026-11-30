@@ -173,3 +173,14 @@ export const cennik = [
   { od: 4, do: 8, cena: 450, opis: "4–8 dób" },
   { od: 9, do: null, cena: 400, opis: "od 9 dób" },
 ];
+
+export const scaniaR450 = {
+  nazwa: "SCANIA R450",
+  rok: 2023,
+  cennikKrotkoterminowy: [
+    { okres: "1–3 dni", cena: null },
+    { okres: "4–12 dni", cena: null },
+    { okres: "13–30 dni", cena: null },
+    { okres: "Powyżej 30 dni", cena: null },
+  ] as { okres: string; cena: number | null }[],
+};

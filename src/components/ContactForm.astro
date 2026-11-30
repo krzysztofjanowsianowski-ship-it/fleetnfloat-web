@@ -52,7 +52,7 @@ const { wybrany } = Astro.props;
     <input id="f-zgoda" name="zgoda" type="checkbox" required aria-describedby="e-zgoda" />
     <label for="f-zgoda">
       Zgadzam się na przetwarzanie moich danych przez F&F GROUP (FLEET&FLOAT) w celu odpowiedzi na to zapytanie.{" "}
-      <span class="draft">[link do polityki prywatności]</span>
+      {firma.politykaPrywatnosci ? <a href={firma.politykaPrywatnosci}>Polityka prywatności</a> : <span class="draft">[link do polityki prywatności]</span>}
     </label>
     <p class="err" id="e-zgoda" hidden>Zaznacz zgodę: bez niej nie możemy odpowiedzieć na zapytanie.</p>
   </div>
@@ -67,6 +67,7 @@ const { wybrany } = Astro.props;
   const form = document.querySelector<HTMLFormElement>("[data-form]");
   const select = document.querySelector<HTMLSelectElement>("#f-dzial");
   const status = document.querySelector<HTMLElement>("[data-status]");
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
   const fromUrl = new URLSearchParams(location.search).get("dzial");
   if (select && fromUrl && ids.includes(fromUrl)) select.value = fromUrl;
 
@@ -79,36 +80,43 @@ const { wybrany } = Astro.props;
 
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!status || !submit || submit.disabled) return;
     const name = form.querySelector<HTMLInputElement>("#f-imie")!;
     const email = form.querySelector<HTMLInputElement>("#f-email")!;
+    const replyTo = email.value.trim();
     const msg = form.querySelector<HTMLTextAreaElement>("#f-wiad")!;
     const consent = form.querySelector<HTMLInputElement>("#f-zgoda")!;
     const results = [
       check(name, name.value.trim().length > 1),
-      check(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())),
+      check(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo)),
       check(msg, msg.value.trim().length > 4),
       check(consent, consent.checked),
     ];
     if (results.includes(false)) {
       form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-      if (status) status.textContent = "Uzupełnij zaznaczone pola i wyślij ponownie.";
+      status.textContent = "Uzupełnij zaznaczone pola i wyślij ponownie.";
       return;
     }
     const endpoint = form.dataset.endpoint;
-    if (!status) return;
     if (!endpoint) {
       status.textContent =
         "To wersja robocza strony: formularz zostanie podłączony do skrzynki firmy przed publikacją. Nic nie zostało wysłane.";
       return;
     }
     status.textContent = "Wysyłamy…";
+    submit.disabled = true;
     try {
-      const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const data = new FormData(form);
+      data.set("email", replyTo);
+      const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      status.textContent = `Dziękujemy. Zapytanie dotarło, odpowiemy na adres ${email.value.trim()}.`;
+      if (select && fromUrl && ids.includes(fromUrl)) select.value = fromUrl;
+      status.textContent = `Dziękujemy. Zapytanie dotarło, odpowiemy na adres ${replyTo}.`;
     } catch {
-      status.textContent = "Nie udało się wysłać zapytania. Spróbuj ponownie za chwilę albo zadzwoń do nas.";
+      status.textContent = "Nie udało się wysłać zapytania. Spróbuj ponownie za chwilę.";
+    } finally {
+      submit.disabled = false;
     }
   });
 </script>

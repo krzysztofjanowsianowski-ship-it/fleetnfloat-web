@@ -17,7 +17,7 @@ Wszystkie miejsca do uzupełnienia są w `src/data/firma.ts`. Pole ustawione na 
 
 - `adres`, `nip`, `telefon`, `email`: dane firmy w kontakcie i stopce.
 - `formularz`: adres usługi przyjmującej formularz (np. Formspree albo własny endpoint). Bez niego formularz działa w trybie roboczym i nic nie wysyła.
-- Link do polityki prywatności w zgodzie formularza (`src/components/ContactForm.astro`).
+- `politykaPrywatnosci`: link do polityki prywatności w stopce i przy formularzu.
 - Zdjęcia houseboatów i domów BYGGA: zastąpią rysunek poglądowy na stronie F&F HOMES.
 - Lista pojazdów: zastąpi rysunek poglądowy na stronie F&F LEASE.
 - Zakres usług kadrowo-administracyjnych.

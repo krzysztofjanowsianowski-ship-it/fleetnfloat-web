@@ -30,7 +30,10 @@ const rok = new Date().getFullYear();
       <p class="data">
         {firma.nazwa}, {firma.adres ?? <span class="draft">[adres do uzupełnienia]</span>}, NIP {firma.nip ?? <span class="draft">[do uzupełnienia]</span>}
       </p>
-      <p class="links"><a href="/#kontakt">Kontakt</a> <span class="draft">[polityka prywatności do uzupełnienia]</span></p>
+      <p class="links">
+        <a href="/#kontakt">Kontakt</a>
+        {firma.politykaPrywatnosci ? <a href={firma.politykaPrywatnosci}>Polityka prywatności</a> : <span class="draft">[polityka prywatności do uzupełnienia]</span>}
+      </p>
     </div>
   </div>
 </footer>

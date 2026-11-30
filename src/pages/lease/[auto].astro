@@ -75,7 +75,7 @@ const [glowne, ...pozostale] = zdjecia;
       </table>
       <p class="fine">Dane producenta dla modelu. Wartości mogą się nieznacznie różnić w zależności od wersji i wyposażenia.</p>
       <div class="cta">
-        <a class="action" href={`/lease/#kalendarz`}>Sprawdź dostępność <Arrow /></a>
+        <a class="action" href={`/lease/?auto=${encodeURIComponent(auto.id)}#kalendarz`}>Sprawdź dostępność <Arrow /></a>
         <a class="action" href="/lease/">Wszystkie samochody <Arrow /></a>
       </div>
     </aside>
