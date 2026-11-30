@@ -43,16 +43,19 @@ const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PL
         <a class="action" href="#kontakt">Zapytaj o najem Scanii <Arrow /></a>
       </div>
       <div class="info">
-        <h4 id="scania-cennik">Cennik najmu krótkoterminowego</h4>
+        <h4 id="scania-cennik">Cennik najmu Scanii</h4>
         <table class="spis price-table" aria-labelledby="scania-cennik">
           <thead>
-            <tr><th scope="col">Długość najmu</th><th scope="col">Cena za dobę (netto)</th></tr>
+            <tr><th scope="col">Długość najmu</th><th scope="col">Cena netto</th></tr>
           </thead>
           <tbody>
-            {scaniaR450.cennikKrotkoterminowy.map(({ okres, cena }) => (
+            {scaniaR450.cennik.map(({ okres, cena, jednostka, uwaga }) => (
               <tr>
                 <th scope="row">{okres}</th>
-                <td>{cena === null ? "Na zapytanie" : stawka.format(cena)}</td>
+                <td>
+                  {stawka.format(cena)} {jednostka}
+                  {uwaga && <span class="price-note">{uwaga}</span>}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -298,6 +301,13 @@ const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PL
 
   .price-table thead th {
     white-space: normal;
+  }
+
+  .price-note {
+    display: block;
+    margin-top: 4px;
+    font: 400 0.875rem/1.3 var(--sans);
+    color: #3d5373;
   }
 
   .price-table thead th:last-child {

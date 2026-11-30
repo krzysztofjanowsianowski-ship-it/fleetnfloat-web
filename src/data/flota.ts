@@ -177,10 +177,10 @@ export const cennik = [
 export const scaniaR450 = {
   nazwa: "SCANIA R450",
   rok: 2023,
-  cennikKrotkoterminowy: [
-    { okres: "1–3 dni", cena: null },
-    { okres: "4–12 dni", cena: null },
-    { okres: "13–30 dni", cena: null },
-    { okres: "Powyżej 30 dni", cena: null },
-  ] as { okres: string; cena: number | null }[],
+  cennik: [
+    { okres: "1–3 dni", cena: 560, jednostka: "za dobę" },
+    { okres: "4–12 dni", cena: 540, jednostka: "za dobę" },
+    { okres: "13–30 dni", cena: 520, jednostka: "za dobę" },
+    { okres: "Powyżej 30 dni", cena: 10000, jednostka: "miesięcznie", uwaga: "Pakiet serwisowy w cenie" },
+  ],
 };
