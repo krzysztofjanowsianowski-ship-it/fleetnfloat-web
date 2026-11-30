@@ -28,7 +28,9 @@ const rok = new Date().getFullYear();
         <span>© {rok} {firma.grupa} · {firma.nazwa}</span>
       </div>
       <p class="data">
-        {firma.nazwaPrawna}, {firma.adres ?? <span class="draft">[adres do uzupełnienia]</span>}, NIP {firma.nip ?? <span class="draft">[do uzupełnienia]</span>}
+        {firma.nazwaPrawna}<br />
+        {firma.adres}<br />
+        NIP {firma.nip} · KRS {firma.krs} · REGON {firma.regon}
       </p>
       <p class="links">
         <a href="/#kontakt">Kontakt</a>
