@@ -51,7 +51,7 @@ const { wybrany } = Astro.props;
   <div class="cell span consent">
     <input id="f-zgoda" name="zgoda" type="checkbox" required aria-describedby="e-zgoda" />
     <label for="f-zgoda">
-      Zgadzam się na przetwarzanie moich danych przez F&F GROUP (FLEET&FLOAT) w celu odpowiedzi na to zapytanie.{" "}
+      Zgadzam się na przetwarzanie moich danych przez {firma.nazwaPrawna} w celu odpowiedzi na to zapytanie.{" "}
       {firma.politykaPrywatnosci ? <a href={firma.politykaPrywatnosci}>Polityka prywatności</a> : <span class="draft">[link do polityki prywatności]</span>}
     </label>
     <p class="err" id="e-zgoda" hidden>Zaznacz zgodę: bez niej nie możemy odpowiedzieć na zapytanie.</p>

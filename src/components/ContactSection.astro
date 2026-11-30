@@ -24,6 +24,7 @@ const {
       <aside class="firm" aria-label="Dane firmy">
         <img src="/brand/logo-bez-hasla.svg" alt="FLEET&FLOAT" width="2075" height="496" />
         <dl>
+          <div><dt>Spółka</dt><dd>{firma.nazwaPrawna}</dd></div>
           <div><dt>Adres</dt><dd>{firma.adres ?? <span class="draft">[adres do uzupełnienia]</span>}</dd></div>
           <div><dt>NIP</dt><dd>{firma.nip ?? <span class="draft">[NIP do uzupełnienia]</span>}</dd></div>
           <div><dt>Telefon</dt><dd>{firma.telefon ? <a href={`tel:${firma.telefon.replace(/\s/g, "")}`}>{firma.telefon}</a> : <span class="draft">[telefon do uzupełnienia]</span>}</dd></div>

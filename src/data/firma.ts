@@ -3,11 +3,12 @@
 export const firma = {
   grupa: "F&F GROUP",
   nazwa: "FLEET&FLOAT",
+  nazwaPrawna: "FLEET&FLOAT PROSTA SPÓŁKA AKCYJNA",
   haslo: "Usługi dla Twojego biznesu",
   adres: null as string | null,
   nip: null as string | null,
   telefon: null as string | null,
-  email: null as string | null,
+  email: "biuro@fnfgroup.pl",
   politykaPrywatnosci: null as string | null,
   // Adres usługi przyjmującej formularz (np. Formspree, własny endpoint).
   formularz: null as string | null,
