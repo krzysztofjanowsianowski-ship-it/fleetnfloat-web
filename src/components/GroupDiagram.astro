@@ -2,7 +2,7 @@
 // Diagram grupy: cztery działy jako ćwiartki koła wokół sygnetu, z napisem na pierścieniu.
 // Każda ćwiartka prowadzi do strony działu.
 import { dzialy } from "../data/firma";
-import { ampersand } from "../data/ampersand";
+import Monogram from "./Monogram.astro";
 
 const C = 320;
 const R = 236;
@@ -58,7 +58,7 @@ const cwiartki = [
     <circle cx={C} cy={C} r="82" fill="#fff"></circle>
     <circle cx={C} cy={C} r="70" fill="none" stroke="var(--navy)" stroke-width="6"></circle>
     <circle cx={C} cy={C} r="60" fill="none" stroke="var(--gold)" stroke-width="1.4"></circle>
-    <path fill="var(--navy)" d={ampersand} transform={`translate(${C} ${C}) scale(0.29) translate(-200 -200)`}></path>
+    <Monogram transform={`translate(${C} ${C}) scale(0.36) translate(-200 -200)`} />
   </svg>
 </figure>
 
