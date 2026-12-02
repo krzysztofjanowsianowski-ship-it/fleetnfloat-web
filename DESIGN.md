@@ -15,6 +15,7 @@ colors:
   gold-tagline: "#8a6a36"
   deep: "#ffffff"
   paper: "#ffffff"
+  cream: "#f7f2e9"
   beige: "#f2f3f5"
   rule: "rgba(32, 58, 95, 0.2)"
   rule-soft: "rgba(32, 58, 95, 0.12)"
@@ -180,6 +181,7 @@ Two inks from the logo sheet, navy and gold, on white and pale grey, with navy t
 - **Quiet Navy** (navy-quiet): captions, the "Rysunki są poglądowe" note and optional-field hints.
 - **Statement Slate** (slate-statement): the bold centred statement under "W skrócie" only.
 - **Scrollbar Navy** (navy-soft): scrollbar thumb only.
+- **Warm Cream** (cream, #f7f2e9): a pale tint of the logo gold, used only as a ground: the home tile drawing fields, the home mission panel (with a 2px gold left rule) and the contact band (with a 2px gold top rule). It warms the page without adding a third chromatic family; never use it for text or lines.
 - **Rule** and **Soft Rule** (rule, rule-soft): navy-tinted hairlines. Rule draws the header bottom, crumbs, sidebar rows, table and checklist rows, form cells and tile-section dividers. Soft Rule draws band tops (contact, other divisions) and the screenshot caption divider.
 
 ### Signal
@@ -240,6 +242,8 @@ The system is flat. Depth comes only from ground changes (white versus grey band
 - **Double Ring** (`box-shadow: inset 0 0 0 4px var(--navy), inset 0 0 0 5px rgba(255, 255, 255, 0.7)`): the primary button's inner keyline, echoing the sygnet's two rings. It turns solid white over ink navy on hover.
 - **Cell Focus** (`box-shadow: inset 0 0 0 1.5px var(--navy)`): the focused form cell.
 
+**Scroll Reveal (12.2026).** Elements marked `data-reveal` fade in and rise 18px once, as they enter the viewport (0.7s, cubic-bezier(0.16, 1, 0.3, 1); tiles in the right column 90ms later). The script in `Base.astro` adds `.js-reveal` only when IntersectionObserver exists and the visitor has not asked for reduced motion, so without JavaScript or with reduced motion everything is visible at once. It is an entrance, not a hover effect.
+
 **The Tone, Not Lift Rule.** Hover is shown by darkening (tile bar, button), tinting (sidebar links, other-division cells), moving (diagram quarters by 6px outward, chevrons and arrows by 3–4px) or scaling inside a clipped field (tile drawing to 1.05). Surfaces never rise.
 
 ## Shapes
@@ -266,7 +270,8 @@ A solid navy badge with an inner keyline, like an embossed seal.
 - **Footer brand row:** division marks in Mark Small, underlined in gold on hover.
 
 ### Area Tile (signature)
-- **Structure:** a 16:9 band-grey field holding the division's line drawing (notes and leaders hidden), over a navy bar with the mark (white, ampersand in gold-on-navy), the plain name at 0.8125rem in white at 82%, and a gold-on-navy double chevron (26px, stroke 2.4).
+- **Body (12.2026):** between the drawing and the bar a white panel (soft-rule side edges) holds "who it is for" in Plex 600 navy and three checklist rows (1.5px navy top rule, gold 14px dashes, 0.9375rem prose navy) from `dzialy[].dlaKogo` / `punkty` in `src/data/firma.ts`: confirmed facts only. The bar also carries the division action (`akcja`) in gold-on-navy uppercase 0.8125rem; it hides below 600px. Tiles in a row share one height.
+- **Structure:** a 16:9 warm-cream field holding the division's line drawing (notes and leaders hidden), over a navy bar with the mark (white, ampersand in gold-on-navy), the plain name at 0.8125rem in white at 82%, and a gold-on-navy double chevron (26px, stroke 2.4).
 - **Hover:** the drawing scales to 1.05 (0.5s, cubic-bezier(0.16, 1, 0.3, 1)), the bar darkens to ink navy (0.25s), and the chevron slides 4px.
 - **Shape:** square, no border, no shadow.
 

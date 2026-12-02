@@ -9,6 +9,7 @@
   --deep: #ffffff; /* tło strony */
   --beige: #f2f3f5; /* jasnoszary: pasy kontaktu, stopka */
   --paper: #ffffff;
+  --cream: #f7f2e9; /* ciepły pas: odcień złota z logo, tylko jako tło */
   --grey: #e6e8ec; /* linie i tła kafli */
   --rule: rgba(32, 58, 95, 0.2);
   --rule-soft: rgba(32, 58, 95, 0.12);
@@ -327,5 +328,29 @@ a {
   .spis td {
     padding: 2px 0;
     border: 0;
+  }
+}
+
+/* Pojawianie się przy przewijaniu. Klasę .js-reveal dodaje skrypt w Base.astro,
+   więc bez JavaScriptu (i przy ograniczonym ruchu) wszystko jest widoczne od razu. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--opoznienie, 0ms);
+}
+
+.js-reveal [data-reveal].widoczny {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

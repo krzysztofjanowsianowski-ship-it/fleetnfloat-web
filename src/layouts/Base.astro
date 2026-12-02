@@ -53,6 +53,27 @@ const roboczy = [firma.adres, firma.nip, firma.telefon, firma.email].some((v) =>
       <slot />
     </main>
     <SiteFooter />
+    <script is:inline>
+      // Delikatne pojawianie się sekcji oznaczonych data-reveal (bez ruchu przy prefers-reduced-motion).
+      (function () {
+        var el = document.querySelectorAll("[data-reveal]");
+        if (!el.length || !("IntersectionObserver" in window)) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.documentElement.classList.add("js-reveal");
+        var io = new IntersectionObserver(
+          function (wpisy) {
+            wpisy.forEach(function (w) {
+              if (w.isIntersecting) {
+                w.target.classList.add("widoczny");
+                io.unobserve(w.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+        );
+        el.forEach(function (e) { io.observe(e); });
+      })();
+    </script>
   </body>
 </html>
 
