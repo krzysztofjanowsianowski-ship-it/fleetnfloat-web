@@ -1,7 +1,8 @@
 ---
 // Kalendarz dostępności najmu okazjonalnego. Rezerwacje wczytuje z /rezerwacje.json,
-// więc firma może je aktualizować bez przebudowy strony. Wybrany termin trafia do formularza.
+// więc firma może je aktualizować bez przebudowy strony.
 import { flota, cennik } from "../data/flota";
+import { formularzKontaktowy } from "../data/firma";
 ---
 
 <section class="cal" id="kalendarz" aria-labelledby="kalendarz-tytul" data-cal data-cennik={JSON.stringify(cennik)}>
@@ -11,7 +12,7 @@ import { flota, cennik } from "../data/flota";
   <div class="tabs" role="radiogroup" aria-label="Samochód">
     {
       flota.map((a, i) => (
-        <button type="button" role="radio" aria-checked={i === 0 ? "true" : "false"} data-auto={a.id} data-nazwa={a.nazwa}>
+        <button type="button" role="radio" tabindex={i === 0 ? 0 : -1} aria-checked={i === 0 ? "true" : "false"} data-auto={a.id} data-nazwa={a.nazwa}>
           <span class="swatch" style={`background:${a.lakier};${a.dach ? `box-shadow: inset 0 6px 0 ${a.dach}, 0 0 0 1px rgba(32,58,95,.35)` : ""}`} />
           {a.nazwa}
         </button>
@@ -30,7 +31,7 @@ import { flota, cennik } from "../data/flota";
       </button>
     </div>
     <div class="months" data-months>
-      <noscript><p class="fallback">Kalendarz wymaga JavaScriptu. Zapytaj o termin w formularzu poniżej.</p></noscript>
+      <noscript><p class="fallback">Kalendarz wymaga JavaScriptu. <a href="#kontakt">Skontaktuj się z nami w sprawie terminu</a>.</p></noscript>
     </div>
     <ul class="legend" aria-label="Legenda">
       <li><i class="lg free"></i>Wolny</li>
@@ -42,12 +43,18 @@ import { flota, cennik } from "../data/flota";
 
   <div class="summary">
     <p data-summary aria-live="polite">Wybierz pierwszy dzień najmu.</p>
-    <button type="button" class="button" data-ask disabled>Zapytaj o ten termin</button>
+    {formularzKontaktowy ? (
+      <button type="button" class="button" data-ask disabled>Zapytaj o ten termin</button>
+    ) : (
+      <a class="button" data-ask aria-disabled="true">Zapytaj e-mailem o ten termin</a>
+    )}
   </div>
   <p class="fine">Kalendarz pokazuje potwierdzone rezerwacje. Termin i cenę potwierdzamy po otrzymaniu zapytania. Ceny netto, do których należy doliczyć VAT.</p>
 </section>
 
 <script>
+  import { mailtoZapytania } from "../data/firma";
+
   const root = document.querySelector<HTMLElement>("[data-cal]");
   if (root) {
     const MIES = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
@@ -57,7 +64,7 @@ import { flota, cennik } from "../data/flota";
     const monthsEl = root.querySelector<HTMLElement>("[data-months]")!;
     const label = root.querySelector<HTMLElement>("[data-range-label]")!;
     const summary = root.querySelector<HTMLElement>("[data-summary]")!;
-    const ask = root.querySelector<HTMLButtonElement>("[data-ask]")!;
+    const ask = root.querySelector<HTMLButtonElement | HTMLAnchorElement>("[data-ask]")!;
     const cennik: { od: number; do: number | null; cena: number }[] = JSON.parse(root.dataset.cennik ?? "[]");
     const pln = (n: number) => n.toLocaleString("pl-PL") + " zł";
     const stawka = (n: number) => cennik.find((c) => n >= c.od && (c.do === null || n <= c.do))?.cena ?? 0;
@@ -70,7 +77,6 @@ import { flota, cennik } from "../data/flota";
     const wybraneAuto = new URLSearchParams(location.search).get("auto");
     const aktywnaKarta = tabs.find((t) => t.dataset.auto === wybraneAuto) ?? tabs[0];
     let auto = aktywnaKarta?.dataset.auto ?? "";
-    tabs.forEach((t) => t.setAttribute("aria-checked", t === aktywnaKarta ? "true" : "false"));
     let start: string | null = null;
     let end: string | null = null;
     const today = new Date();
@@ -102,7 +108,6 @@ import { flota, cennik } from "../data/flota";
       wrap.append(h);
       const grid = document.createElement("div");
       grid.className = "grid";
-      grid.setAttribute("role", "grid");
       DNI.forEach((d) => {
         const c = document.createElement("span");
         c.className = "dow";
@@ -139,8 +144,14 @@ import { flota, cennik } from "../data/flota";
       return wrap;
     }
 
-    function render() {
+    function opisTerminu(od: string, doDnia: string) {
+      const n = days(od, doDnia);
+      return `Najem okazjonalny: ${nazwa()}, ${fmt(od)} – ${fmt(doDnia)} (${n} ${doby(n)}). Szacunkowo: ${wycena(n)}.`;
+    }
+
+    function render(focusDate?: string) {
       monthsEl.replaceChildren(month(view), month(new Date(view.getFullYear(), view.getMonth() + 1, 1)));
+      if (focusDate) monthsEl.querySelector<HTMLButtonElement>(`[data-date="${focusDate}"]`)?.focus({ preventScroll: true });
       const next = new Date(view.getFullYear(), view.getMonth() + 1, 1);
       label.textContent = `${MIES[view.getMonth()]} – ${MIES[next.getMonth()]} ${next.getFullYear()}`;
       root.querySelector<HTMLButtonElement>("[data-prev]")!.disabled =
@@ -148,7 +159,7 @@ import { flota, cennik } from "../data/flota";
       if (stanRezerwacji === "ladowanie") {
         summary.textContent = "Wczytujemy dostępność samochodów…";
       } else if (stanRezerwacji === "blad") {
-        summary.textContent = "Nie udało się wczytać rezerwacji. Zapytaj o termin w formularzu poniżej.";
+        summary.textContent = "Nie udało się wczytać rezerwacji. Skontaktuj się z nami w sprawie terminu.";
       } else if (start && end) {
         const n = days(start, end);
         summary.innerHTML = `<b>${nazwa()}</b> · ${fmt(start)} – ${fmt(end)} · ${n} ${doby(n)}<br><span class="price">Szacunkowo: ${wycena(n)}</span>`;
@@ -157,7 +168,17 @@ import { flota, cennik } from "../data/flota";
       } else {
         summary.textContent = "Wybierz pierwszy dzień najmu.";
       }
-      ask.disabled = stanRezerwacji !== "gotowe" || !(start && end);
+      if (ask instanceof HTMLAnchorElement) {
+        if (stanRezerwacji === "gotowe" && start && end) {
+          ask.href = mailtoZapytania(`F&F LEASE — ${nazwa()}`, opisTerminu(start, end));
+          ask.removeAttribute("aria-disabled");
+        } else {
+          ask.removeAttribute("href");
+          ask.setAttribute("aria-disabled", "true");
+        }
+      } else {
+        ask.disabled = stanRezerwacji !== "gotowe" || !(start && end);
+      }
     }
 
     monthsEl.addEventListener("click", (e) => {
@@ -170,23 +191,37 @@ import { flota, cennik } from "../data/flota";
       } else if (rangeBooked(start, s)) {
         start = s;
         end = null;
-        render();
+        render(s);
         summary.textContent = "W tym okresie samochód jest już zarezerwowany. Zaczynamy od klikniętego dnia; wybierz ostatni dzień najmu.";
         return;
       } else {
         end = s;
       }
-      render();
+      render(s);
     });
 
-    tabs.forEach((t) =>
-      t.addEventListener("click", () => {
-        auto = t.dataset.auto!;
-        tabs.forEach((x) => x.setAttribute("aria-checked", x === t ? "true" : "false"));
-        start = end = null;
-        render();
-      }),
-    );
+    function selectCar(tab: HTMLButtonElement) {
+      auto = tab.dataset.auto!;
+      tabs.forEach((t) => {
+        t.setAttribute("aria-checked", String(t === tab));
+        t.tabIndex = t === tab ? 0 : -1;
+      });
+      start = end = null;
+      render();
+    }
+
+    const kierunek: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectCar(tab));
+      tab.addEventListener("keydown", (event) => {
+        const offset = kierunek[event.key];
+        if (!offset) return;
+        event.preventDefault();
+        const next = tabs[(index + offset + tabs.length) % tabs.length];
+        selectCar(next);
+        next.focus();
+      });
+    });
 
     root.querySelector("[data-prev]")!.addEventListener("click", () => {
       view = new Date(view.getFullYear(), view.getMonth() - 1, 1);
@@ -201,15 +236,18 @@ import { flota, cennik } from "../data/flota";
       el.addEventListener("click", () => tabs.find((t) => t.dataset.auto === el.dataset.wybierzAuto)?.click()),
     );
 
+    let priorTerm = "";
     ask.addEventListener("click", () => {
-      if (!start || !end) return;
-      const n = days(start, end);
+      if (ask instanceof HTMLAnchorElement || !start || !end) return;
       const select = document.querySelector<HTMLSelectElement>("#f-dzial");
       const msg = document.querySelector<HTMLTextAreaElement>("#f-wiad");
       if (select) select.value = "lease";
-      if (msg) msg.value = `Najem okazjonalny: ${nazwa()}, ${fmt(start)} – ${fmt(end)} (${n} ${doby(n)}). Szacunkowo: ${wycena(n)}.\n${msg.value}`;
-      document.querySelector("#kontakt")?.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => document.querySelector<HTMLInputElement>("#f-imie")?.focus({ preventScroll: true }), 500);
+      if (msg) {
+        const prev = priorTerm && msg.value.startsWith(priorTerm) ? msg.value.slice(priorTerm.length) : msg.value;
+        priorTerm = `${opisTerminu(start, end)}\n`;
+        msg.value = priorTerm + prev;
+      }
+      document.querySelector<HTMLInputElement>("#f-imie")?.focus();
     });
 
     fetch("/rezerwacje.json", { cache: "no-store" })
@@ -225,7 +263,7 @@ import { flota, cennik } from "../data/flota";
         stanRezerwacji = "blad";
       })
       .finally(render);
-    render();
+    if (aktywnaKarta) selectCar(aktywnaKarta);
   }
 </script>
 
@@ -451,7 +489,8 @@ import { flota, cennik } from "../data/flota";
     color: var(--gold-deep-text);
   }
 
-  .summary .button:disabled {
+  .summary .button:disabled,
+  .summary .button[aria-disabled="true"] {
     opacity: 0.45;
     cursor: not-allowed;
   }

@@ -11,16 +11,13 @@ npm run dev      # podgląd na http://localhost:4321
 npm run build    # wynik w dist/
 ```
 
-## Co trzeba uzupełnić przed publikacją
+## Kontakt i materiały
 
-Wszystkie miejsca do uzupełnienia są w `src/data/firma.ts`. Pole ustawione na `null` jest widoczne na stronie jako złoty znacznik „[… do uzupełnienia]”, nigdy jako wymyślona wartość.
+Strona używa adresu `biuro@fnfgroup.pl` z `src/data/firma.ts`. Przycisk otwiera program pocztowy odwiedzającego. Zapytanie z kalendarza zawiera pojazd, termin i szacunkową kwotę netto.
 
-- `adres`, `nip`, `telefon`, `email`: dane firmy w kontakcie i stopce.
-- `formularz`: adres usługi przyjmującej formularz (np. Formspree albo własny endpoint). Bez niego formularz działa w trybie roboczym i nic nie wysyła.
-- `politykaPrywatnosci`: link do polityki prywatności w stopce i przy formularzu.
-- Zdjęcia houseboatów i domów BYGGA: zastąpią rysunek poglądowy na stronie F&F HOMES.
-- Lista pojazdów: zastąpi rysunek poglądowy na stronie F&F LEASE.
-- Zakres usług kadrowo-administracyjnych.
+- Formularz na stronie pojawi się po ustawieniu obu pól: `formularz` (adres usługi przyjmującej zapytania) i `politykaPrywatnosci` (link do zatwierdzonej polityki).
+- `telefon` i `kraz` pojawią się po wpisaniu publicznych danych firmy.
+- Nadal można dodać własne zdjęcia floty, zdjęcia BYGGA z prawem do publikacji, szczegóły inwestycji oraz potwierdzony zakres usług kadrowych.
 
 ## Materiały
 

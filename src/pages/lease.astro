@@ -4,6 +4,7 @@ import CarIllustration from "../components/CarIllustration.astro";
 import AvailabilityCalendar from "../components/AvailabilityCalendar.astro";
 import Arrow from "../components/Arrow.astro";
 import { flota, formyNajmu, cennik, scaniaR450 } from "../data/flota";
+import { mailtoZapytania } from "../data/firma";
 
 const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 2, minimumFractionDigits: 0 });
 ---
@@ -40,7 +41,7 @@ const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PL
           <div><dt>Limit przebiegu</dt><dd>400 km dziennie</dd></div>
           <div><dt>Udział własny w szkodzie</dt><dd>1&nbsp;000 zł</dd></div>
         </dl>
-        <a class="action" href="#kontakt">Zapytaj o najem Scanii <Arrow /></a>
+        <a class="action" href={mailtoZapytania(`F&F LEASE — najem ${scaniaR450.nazwa}`)}>Zapytaj e-mailem o najem Scanii <Arrow /></a>
       </div>
       <div class="info">
         <h4 id="scania-cennik">Cennik najmu Scanii</h4>

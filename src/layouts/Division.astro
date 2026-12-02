@@ -27,7 +27,12 @@ const pozostale = dzialy.filter((d) => d.id !== id);
     <div class="wrap">
       <div class="intro-grid">
         <div>
-          <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">»</span><a href="/#obszary">Obszary działalności</a><span aria-hidden="true">»</span>{podstrona ? <><a href={dzial.href}>{dzial.marka}</a><span aria-hidden="true">»</span><span>{podstrona.nazwa}</span></> : <span>{dzial.marka}</span>}</nav>
+          <nav class="crumbs" aria-label="Okruszki">
+            <a href="/">Strona główna</a>
+            <span class="crumb"><span aria-hidden="true">»</span><a href="/#obszary">Obszary działalności</a></span>
+            {podstrona && <span class="crumb"><span aria-hidden="true">»</span><a href={dzial.href}>{dzial.marka}</a></span>}
+            <span class="crumb" aria-current="page"><span aria-hidden="true">»</span>{podstrona?.nazwa ?? dzial.marka}</span>
+          </nav>
           <h1><Mark sufiks={dzial.sufiks} /></h1>
           <p class="lead">{(podstrona || id !== "lease") && <strong>{podstrona?.nazwa ?? dzial.nazwa}.</strong>} {lead}</p>
           {/* F&F LEASE: bez przycisku „Zapytaj o termin” w nagłówku. */}
@@ -77,13 +82,13 @@ const pozostale = dzialy.filter((d) => d.id !== id);
     </div>
   </section>
 
-  <ContactSection wybrany={id} tytul={`Kontakt · ${dzial.marka}`} opis="Napisz kilka zdań o tym, czego potrzebujesz. Odpowiemy na podany e-mail albo telefon." />
+  <ContactSection wybrany={id} tytul={`Kontakt · ${dzial.marka}`} />
 </Base>
 
 <style>
   .intro {
     padding: 0 0 clamp(36px, 5vw, 64px);
-    background: #fff;
+    background: var(--blue-wash);
     border-bottom: 1px solid var(--rule);
   }
 
@@ -112,11 +117,17 @@ const pozostale = dzialy.filter((d) => d.id !== id);
 
   .crumbs {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
     padding: 16px 0;
     font-size: 0.875rem;
     color: var(--navy);
     border-bottom: 1px solid var(--rule);
+  }
+
+  .crumb {
+    display: inline-flex;
+    gap: 12px;
   }
 
   .crumbs a {
@@ -180,7 +191,7 @@ const pozostale = dzialy.filter((d) => d.id !== id);
 
   .others {
     padding: clamp(48px, 6vw, 80px) 0;
-    background: var(--beige);
+    background: var(--blue-wash);
     border-top: 1px solid var(--rule-soft);
   }
 

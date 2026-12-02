@@ -35,7 +35,7 @@ const rok = new Date().getFullYear();
       <p class="links">
         <a href="/#kontakt">Kontakt</a>
         <a href={`mailto:${firma.email}`}>{firma.email}</a>
-        {firma.politykaPrywatnosci ? <a href={firma.politykaPrywatnosci}>Polityka prywatności</a> : <span class="draft">[polityka prywatności do uzupełnienia]</span>}
+        {firma.politykaPrywatnosci && <a href={firma.politykaPrywatnosci}>Polityka prywatności</a>}
       </p>
     </div>
   </div>
@@ -44,7 +44,7 @@ const rok = new Date().getFullYear();
 <style>
   .brands {
     border-top: 1px solid var(--rule);
-    background: #fff;
+    background: var(--blue-wash);
   }
 
   .brands-row {
@@ -58,7 +58,7 @@ const rok = new Date().getFullYear();
   .brands-label {
     flex: none;
     padding: 12px 18px;
-    background: var(--beige);
+    background: var(--shoal);
     font-size: 1.125rem;
     color: var(--navy-ink);
   }
@@ -91,7 +91,8 @@ const rok = new Date().getFullYear();
   }
 
   .legal {
-    background: var(--beige);
+    --focus-ring: var(--gold-on-navy);
+    background: var(--navy-ink);
   }
 
   .legal-row {
@@ -102,7 +103,7 @@ const rok = new Date().getFullYear();
     padding-top: 26px;
     padding-bottom: 26px;
     font-size: 0.8125rem;
-    color: #3d5373;
+    color: var(--blue-wash);
   }
 
   .who {
@@ -110,7 +111,7 @@ const rok = new Date().getFullYear();
     align-items: center;
     gap: 12px;
     font-weight: 600;
-    color: var(--navy-ink);
+    color: var(--paper);
   }
 
   .who img {
@@ -120,11 +121,16 @@ const rok = new Date().getFullYear();
 
   .links {
     display: flex;
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 6px 18px;
   }
 
   .links a {
-    color: var(--navy);
+    color: var(--paper);
+  }
+
+  .links a:hover {
+    color: var(--gold-on-navy);
   }
 
   @media (max-width: 860px) {

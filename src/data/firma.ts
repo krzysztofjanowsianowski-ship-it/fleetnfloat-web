@@ -1,5 +1,4 @@
-// Dane grupy. Pola ustawione na null nie zostały jeszcze przekazane:
-// strona pokazuje je jako pola do uzupełnienia, nigdy jako wymyślone wartości.
+// Dane grupy. Pola opcjonalne publikujemy po ich potwierdzeniu.
 export const firma = {
   grupa: "F&F GROUP",
   nazwa: "FLEET&FLOAT",
@@ -13,10 +12,18 @@ export const firma = {
   kapitalAkcyjny: "50 000,00 zł",
   telefon: null as string | null,
   email: "biuro@fnfgroup.pl",
+  kraz: null as string | null,
   politykaPrywatnosci: null as string | null,
   // Adres usługi przyjmującej formularz (np. Formspree, własny endpoint).
   formularz: null as string | null,
 };
+
+export const formularzKontaktowy = firma.politykaPrywatnosci && firma.formularz;
+
+export function mailtoZapytania(temat: string, tresc?: string) {
+  const body = tresc ? `&body=${encodeURIComponent(tresc)}` : "";
+  return `mailto:${firma.email}?subject=${encodeURIComponent(temat)}${body}`;
+}
 
 export type Dzial = {
   id: "lease" | "it" | "homes" | "hr";

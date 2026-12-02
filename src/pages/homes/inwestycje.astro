@@ -24,13 +24,13 @@ const rysunki = { gdanska: MixedUseProfile, skarpa: SlopeHouseProfile };
             <div class="p-text">
               <p class="p-num">Inwestycja {inv.numer}</p>
               <h3 id={`inv-${inv.id}`}>{inv.nazwa}</h3>
-              <p class="p-place">{inv.miejsce ?? <span class="draft">[lokalizacja do uzupełnienia]</span>}</p>
+              {inv.miejsce && <p class="p-place">{inv.miejsce}</p>}
               <p class="p-desc">{inv.opis}</p>
               <dl class="p-data">
-                {inv.dane.map((d) => (
+                {inv.dane.filter((d) => d.wartosc).map((d) => (
                   <div>
                     <dt>{d.etykieta}</dt>
-                    <dd>{d.wartosc ?? <span class="draft">[do uzupełnienia]</span>}</dd>
+                    <dd>{d.wartosc}</dd>
                   </div>
                 ))}
               </dl>
@@ -43,7 +43,7 @@ const rysunki = { gdanska: MixedUseProfile, skarpa: SlopeHouseProfile };
       })
     }
   </div>
-  <p class="fine">Rysunki są poglądowe. Wizualizacje i szczegóły inwestycji dodamy po ich przekazaniu.</p>
+  <p class="fine">Rysunki mają charakter poglądowy.</p>
 </Division>
 
 <style>

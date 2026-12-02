@@ -1,5 +1,4 @@
-// Inwestycje F&F HOMES według briefu (10.2026). Pola null nie zostały jeszcze przekazane
-// i są pokazywane jako pola do uzupełnienia.
+// Inwestycje F&F HOMES według briefu (10.2026). Na stronie pokazujemy potwierdzone dane.
 export type Inwestycja = {
   id: string;
   numer: string;
