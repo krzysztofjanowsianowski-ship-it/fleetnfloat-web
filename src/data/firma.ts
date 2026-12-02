@@ -26,6 +26,9 @@ export type Dzial = {
   krotko: string;
   akcja: string;
   href: string;
+  // Kafel na stronie głównej: dla kogo i co konkretnie dostajesz (tylko potwierdzone fakty).
+  dlaKogo: string;
+  punkty: string[];
 };
 
 // Kolejność jak w briefie: F&F LEASE, F&F.IT, F&F HOMES, F&F HR.
@@ -38,6 +41,12 @@ export const dzialy: Dzial[] = [
     krotko: "Najem okazjonalny od 1 dnia, krótko- i długoterminowy oraz leasing na 2 do 5 lat.",
     akcja: "Zapytaj o termin",
     href: "/lease/",
+    dlaKogo: "Dla firm, które potrzebują auta na dzień, na sezon albo na lata.",
+    punkty: [
+      "Najem okazjonalny od 1 doby, z kalendarzem wolnych terminów",
+      "Najem krótkoterminowy do 12 miesięcy i długoterminowy",
+      "Leasing samochodu dla firmy na 2 do 5 lat",
+    ],
   },
   {
     id: "it",
@@ -47,6 +56,12 @@ export const dzialy: Dzial[] = [
     krotko: "Oprogramowanie do biura z użyciem AI: automatyzacje, integracje, systemy zarządzania, kontroling i AI marketing.",
     akcja: "Umów rozmowę",
     href: "/it/",
+    dlaKogo: "Dla biur, w których za dużo pracy wciąż robi się ręcznie.",
+    punkty: [
+      "Automatyzacje i integracje programów, z których już korzystasz",
+      "Systemy zarządzania i CRM, kontroling, AI marketing",
+      "Zrobione u nas: rozliczanie czasu pracy kierowców, e-learning z symulatorem tachografu",
+    ],
   },
   {
     id: "homes",
@@ -56,6 +71,12 @@ export const dzialy: Dzial[] = [
     krotko: "Dealer BYGGA na rynki poza Polską (obsługa po angielsku, niemiecku i francusku) oraz własne inwestycje budowlane.",
     akcja: "Umów oględziny",
     href: "/homes/",
+    dlaKogo: "Dla inwestorów i firm, które kupują poza Polską.",
+    punkty: [
+      "Dealer BYGGA: houseboaty i domy modułowe",
+      "Obsługa po angielsku, niemiecku i francusku",
+      "Własne inwestycje, m.in. biurowiec przy ul. Gdańskiej w Bydgoszczy",
+    ],
   },
   {
     id: "hr",
@@ -65,5 +86,11 @@ export const dzialy: Dzial[] = [
     krotko: "Agencja pracy tymczasowej, outsourcing pracowniczy oraz usługi kadrowe i rozliczeniowe.",
     akcja: "Zapytaj o ofertę",
     href: "/hr/",
+    dlaKogo: "Dla firm, którym brakuje rąk do pracy albo czasu na kadry.",
+    punkty: [
+      "Pracownicy tymczasowi na sezon, zastępstwa i okresy wzmożonej pracy",
+      "Outsourcing: zadanie wykonują nasi pracownicy, my odpowiadamy za wynik",
+      "Kadry i płace: umowy, czas pracy, listy płac, ZUS i PIT",
+    ],
   },
 ];

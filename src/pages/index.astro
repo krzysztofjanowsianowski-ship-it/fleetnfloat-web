@@ -9,6 +9,9 @@ import OfficeProfile from "../components/OfficeProfile.astro";
 import ScreenProfile from "../components/ScreenProfile.astro";
 import { dzialy } from "../data/firma";
 
+// Polska typografia: jednoliterowe spójniki i przyimki nie zostają na końcu wiersza.
+const sieroty = (t: string) => t.replace(/(^|\s)([aiouwzAIOUWZ])\s/g, "$1$2\u00a0");
+
 const rysunki = {
   lease: VehiclesProfile,
   it: ScreenProfile,
@@ -31,13 +34,13 @@ const rysunki = {
     <div class="content">
       <section id="w-skrocie" aria-labelledby="w-skrocie-tytul">
         <h1 id="w-skrocie-tytul">W skrócie</h1>
-        <p class="statement">
+        <p class="statement" data-reveal>
           Grupa F&F prowadzi działania w czterech obszarach: wynajem pojazdów, oprogramowanie dla firm, houseboaty,
           domy i inwestycje oraz praca tymczasowa, outsourcing pracowniczy i usługi kadrowe.
         </p>
-        <p class="statement sub">W skład grupy należą:</p>
-        <GroupDiagram />
-        <p class="mission">
+        <p class="statement sub" data-reveal>W skład grupy należą:</p>
+        <div class="diagram" data-reveal><GroupDiagram /></div>
+        <p class="mission" data-reveal>
           Każdym obszarem zajmuje się osobny dział, a łączy je jedna marka FLEET&FLOAT i ten sam standard pracy:
           konkretnie, rzetelnie i z dbałością o jakość, niezależnie od tego, czy firma wynajmuje pojazd, zamawia
           oprogramowanie, kupuje dom czy powierza nam sprawy kadrowe.
@@ -45,17 +48,25 @@ const rysunki = {
       </section>
 
       <section id="obszary" class="areas" aria-labelledby="obszary-tytul">
-        <h2 id="obszary-tytul">Obszary działalności</h2>
-        <p class="hint">Przejdź do odpowiedniego działu.</p>
+        <h2 id="obszary-tytul" data-reveal>Obszary działalności</h2>
+        <p class="hint" data-reveal>Co konkretnie robi każdy dział i dla kogo.</p>
         <ul class="tiles">
           {
-            dzialy.map((d) => {
+            dzialy.map((d, i) => {
               const Rysunek = rysunki[d.id];
               return (
-                <li>
+                <li data-reveal style={`--opoznienie: ${(i % 2) * 90}ms`}>
                   <a class="tile" href={d.href}>
                     <span class="t-img" aria-hidden="true">
                       <Rysunek podpis={false} />
+                    </span>
+                    <span class="t-body">
+                      <span class="t-who">{sieroty(d.dlaKogo)}</span>
+                      <span class="t-points">
+                        {d.punkty.map((p) => (
+                          <span class="t-point">{sieroty(p)}</span>
+                        ))}
+                      </span>
                     </span>
                     <span class="t-bar">
                       <span class="t-label">
@@ -64,6 +75,7 @@ const rysunki = {
                         </span>
                         <span class="t-name">{d.nazwa}</span>
                       </span>
+                      <span class="t-cta">{d.akcja}</span>
                       <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M5 5l7 7-7 7M12 5l7 7-7 7" />
                       </svg>
@@ -122,6 +134,9 @@ const rysunki = {
   .mission {
     max-width: 46em;
     margin: 28px auto 0;
+    padding: 18px 22px;
+    background: var(--cream);
+    border-left: 2px solid var(--gold);
     font-style: italic;
     font-size: 1rem;
     line-height: 1.7;
@@ -148,8 +163,14 @@ const rysunki = {
     list-style: none;
   }
 
+  .tiles > li {
+    display: flex;
+  }
+
   .tile {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     text-decoration: none;
     color: #fff;
   }
@@ -159,7 +180,7 @@ const rysunki = {
     place-items: center;
     aspect-ratio: 16 / 9;
     padding: 6% 12%;
-    background: var(--beige);
+    background: var(--cream);
     overflow: hidden;
   }
 
@@ -175,6 +196,48 @@ const rysunki = {
 
   .tile:hover .t-img :global(figure) {
     transform: scale(1.05);
+  }
+
+  /* Treść kafla: dla kogo i trzy konkretne punkty. */
+  .t-body {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    flex: 1;
+    padding: 20px 18px 22px;
+    background: var(--paper);
+    border-left: 1px solid var(--rule-soft);
+    border-right: 1px solid var(--rule-soft);
+    color: var(--navy-ink);
+  }
+
+  .t-who {
+    font: 600 1rem/1.45 var(--sans);
+    color: var(--navy);
+  }
+
+  .t-points {
+    display: grid;
+    border-top: 1.5px solid var(--navy);
+  }
+
+  .t-point {
+    position: relative;
+    padding: 9px 0 9px 26px;
+    border-bottom: 1px solid var(--rule-soft);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: #2b4466;
+  }
+
+  .t-point::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.1em;
+    width: 14px;
+    height: 1.5px;
+    background: var(--gold);
   }
 
   .t-bar {
@@ -223,6 +286,15 @@ const rysunki = {
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .t-cta {
+    margin-left: auto;
+    font: 600 0.8125rem/1 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-on-navy);
+    white-space: nowrap;
+  }
+
   .tile:hover .chev {
     transform: translateX(4px);
   }
@@ -247,6 +319,10 @@ const rysunki = {
 
     .statement {
       text-align: left;
+    }
+
+    .t-cta {
+      display: none;
     }
   }
 </style>
