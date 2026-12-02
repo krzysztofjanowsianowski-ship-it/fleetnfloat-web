@@ -1,6 +1,6 @@
 ---
 name: F&F GROUP
-description: The FLEET&FLOAT group's corporate site, a white, ruled group portal in navy and gold, with division names set in the logo's own notation.
+description: The FLEET&FLOAT group's corporate site, a ruled group portal in navy, blue and sand, with division names set in the logo's own notation.
 colors:
   navy: "#203a5f"
   navy-ink: "#1a3050"
@@ -8,11 +8,13 @@ colors:
   navy-text: "#2b4466"
   navy-muted: "#3d5373"
   navy-quiet: "#4a5f7d"
-  slate-statement: "#5b6b80"
   gold: "#b8925a"
   gold-on-navy: "#d2b07a"
   gold-deep-text: "#735828"
   gold-tagline: "#8a6a36"
+  gold-wash: "#f1e2c6"
+  blue-wash: "#e4edf5"
+  shoal: "#d6e0ea"
   deep: "#ffffff"
   paper: "#ffffff"
   beige: "#f2f3f5"
@@ -122,7 +124,7 @@ components:
   sidebar-link-hover:
     backgroundColor: "{colors.beige}"
   area-tile-image:
-    backgroundColor: "{colors.beige}"
+    backgroundColor: "{colors.shoal}"
     rounded: "{rounded.none}"
   area-tile-bar:
     backgroundColor: "{colors.navy}"
@@ -145,41 +147,43 @@ components:
 
 **Creative North Star: "The Group Portal in Brand Ink"**
 
-The site works like a capital group's corporate portal: a white page with a two-row header, breadcrumbs, a section sidebar, and content laid out in plain ruled blocks. What makes it FLEET&FLOAT is the ink. Navy and gold come straight from the logo files, and every division name in a brand position is set the way the logo sets it, in IBM Plex Sans capitals spaced wide with an italic gold ampersand. Explanatory text is plain IBM Plex Sans.
+The site works like a capital group's corporate portal: a page with a navy two-row header, breadcrumbs, a section sidebar, and content laid out in plain ruled blocks. What makes it FLEET&FLOAT is the ink. Navy and gold come straight from the logo files, and every division name in a brand position is set the way the logo sets it, in IBM Plex Sans capitals spaced wide with an italic gold ampersand. Explanatory text is plain IBM Plex Sans.
 
-Density is orderly and informational rather than theatrical. Grounds are white, light grey bands (#f2f3f5) hold the contact section, the other-divisions strip, the footer's legal row and the tile image fields, and hairline navy-tinted rules separate everything else. The signature object is the group diagram on the home page: four quarter-circle segments in navy and gold tones around the light-ground sygnet, with text set around the ring. Depth is almost absent. Corners are square, surfaces stay flat, and interaction shows as a change of tone, position or scale rather than as lift.
+Density is orderly and informational rather than theatrical. Navy frames the page at the header and legal footer. Blue bands hold the group overview, division introductions and other-divisions strip. Sand marks contact, while white keeps dense content and forms readable. The signature object is the group diagram on the home page: four quarter-circle segments in navy and gold tones around the light-ground sygnet, with text set around the ring. Depth is almost absent. Corners are square, surfaces stay flat, and interaction shows as a change of tone, position or scale rather than as lift.
 
 The brand assets are binding: the logo files and the sygnet are used as supplied, in the colours of their ground.
 
 **Key Characteristics:**
 - Corporate portal frame: utility links row, logo plus main menu row, breadcrumbs, a 240px section sidebar on group pages.
-- White ground, light grey (#f2f3f5) bands, navy-tinted hairline rules; square corners everywhere.
+- Navy, pale blue and sand bands, white reading surfaces, navy-tinted hairline rules; square corners everywhere.
 - Division marks in logo notation: spaced IBM Plex Sans capitals with the italic gold ampersand.
 - Group diagram: four quarters around the sygnet that slide outward and brighten on hover.
-- Area tiles: a grey drawing field over a navy name bar; on hover the drawing zooms in, the bar darkens and the chevron slides.
+- Area tiles: a blue or sand drawing field over a navy name bar; on hover the drawing zooms in, the bar darkens and the chevron slides.
 
 ## Colors
 
-Two inks from the logo sheet, navy and gold, on white and pale grey, with navy tints doing all secondary text work.
+Navy and gold come from the logo. Pale blue, sand and white establish the section hierarchy.
 
 ### Primary
-- **Sheet Navy** (navy): the brand navy. Fills the primary button and the area tile bar. Sets marks, links, menu items, the 1.5px emphasis lines, the focus ring and line drawings. It is also the page's `accent-color`, `caret-color` and selection fill.
-- **Ink Navy** (navy-ink): body text, page headings, and the hover tone of the primary button and tile bar.
+- **Sheet Navy** (navy): the brand navy. Fills the header, primary button and area tile bar. Sets marks, links on light grounds, the 1.5px emphasis lines, the focus ring and line drawings. It is also the page's `accent-color`, `caret-color` and selection fill.
+- **Ink Navy** (navy-ink): body text, page headings, the legal footer and the hover tone of the primary button and tile bar.
 
 ### Secondary
 - **Logo Gold** (gold): the ampersand in marks on light grounds, the current menu item's underline, the other-divisions strip's top rule, checklist dashes, the sygnet's inner ring on light grounds, and the outer diagram ring.
 - **Gold on Navy** (gold-on-navy): the logo's gold on navy. Used for the ampersand and chevron in tile bars, the ampersand on the navy diagram quarters, and the on-navy sygnet.
-- **Deep Gold Text** (gold-deep-text): gold that has to be read as text on a light ground (the current menu item, the active sidebar link). It passes 4.5:1 on white.
+- **Deep Gold Text** (gold-deep-text): gold that has to be read as text on a light ground (such as the active sidebar link). It passes 4.5:1 on white.
 - **Tagline Gold** (gold-tagline): the logo's tagline gold. It also fills the HOMES quarter of the group diagram.
 
 ### Neutral
 - **White** (deep, paper): both tokens resolve to white. `deep` is the page ground and the fill inside line drawings. `paper` is the sheet fill for the form, the screenshot frame and the hover of other-division cells.
-- **Band Grey** (beige, #f2f3f5): contact section, other-divisions strip, footer legal row, the "Marki grupy" label, tile image fields and sidebar link hover. The token keeps its old name.
+- **Pale Blue** (blue-wash): group overview, division introductions, related divisions and footer brand row. Also used for secondary text on navy.
+- **Sand** (gold-wash): contact section, sidebar contact link and HOMES/HR tile illustration fields.
+- **Shoal Blue** (shoal): LEASE/IT tile illustration fields, sidebar hover, footer label and water in the houseboat drawing.
+- **Band Grey** (beige): secondary content panels and form focus fill.
 - **Prose Navy** (navy-text): prose paragraphs, leads, contact intro and the home mission paragraph.
-- **Muted Navy** (navy-muted): table heads, fine print, the footer legal row, the tile hint.
+- **Muted Navy** (navy-muted): table heads, fine print and the tile hint.
 - **Quiet Navy** (navy-quiet): captions, the "Rysunki są poglądowe" note and optional-field hints.
-- **Statement Slate** (slate-statement): the bold centred statement under "W skrócie" only.
-- **Scrollbar Navy** (navy-soft): scrollbar thumb only.
+- **Soft Navy** (navy-soft): the bold centred statement under "W skrócie" and the scrollbar thumb.
 - **Rule** and **Soft Rule** (rule, rule-soft): navy-tinted hairlines. Rule draws the header bottom, crumbs, sidebar rows, table and checklist rows, form cells and tile-section dividers. Soft Rule draws band tops (contact, other divisions) and the screenshot caption divider.
 
 ### Signal
@@ -216,24 +220,24 @@ Two inks from the logo sheet, navy and gold, on white and pale grey, with navy t
 
 ## Layout
 
-There is one centred container (1240px max) with a fluid gutter (clamp(20px, 4vw, 48px)). Bands run full-bleed: a white header, white content, a grey contact band, then the footer (a white brand row over a grey legal row). Major bands are spaced by one fluid step (clamp(72px, 9vw, 128px)).
+There is one centred container (1240px max) with a fluid gutter (clamp(20px, 4vw, 48px)). Bands run full-bleed: a navy header, pale blue introductions, a sand contact band and a pale blue brand row over the ink-navy legal footer. Division reading sections use white. Major bands are spaced by one fluid step (clamp(72px, 9vw, 128px)).
 
 - **Header:** two rows. A right-aligned utility row (caption size) sits above the logo (clamp(44px, 4.4vw, 58px) high) and the main menu, closed by a rule. Below 900px the logo and menu stack and the utility row aligns left.
 - **Crumbs:** a caption-size row with "»" separators between rules, directly under the header.
 - **Group page:** a 240px sidebar beside the content (gap clamp(32px, 4vw, 56px)). The sidebar hides below 900px.
 - **Home content:** headline, centred statement, the group diagram (max 600px, centred), an italic mission paragraph (max 46em), then a rule and the areas grid.
 - **Area tiles:** a 2-column grid with a 28px gap that becomes one column below 600px.
-- **Division intro:** white, with crumbs, the mark heading, lead and primary button on the left, and the light-ground sygnet (clamp(120px, 13vw, 180px)) on the right. The sygnet hides below 760px.
+- **Division intro:** pale blue, with crumbs, the mark heading, lead and primary button on the left, and the light-ground sygnet (clamp(120px, 13vw, 180px)) on the right. The sygnet hides below 760px.
 - **Split:** division content at 1.2fr / 0.8fr with a sticky side figure (top 112px). It becomes one column below 900px with the figure capped at 36rem. The IT page reweights it to 0.9fr / 1.1fr for its screenshot.
-- **Other divisions:** a grey band with a three-cell strip under a gold top rule and rule dividers. It stacks below 760px.
-- **Contact:** form and firm details at 1.5fr / 0.8fr, stacking below 900px.
-- **Footer:** a brand row (grey "Marki grupy" label plus division marks) over a three-part legal row. Both stack below 860px.
+- **Other divisions:** a pale blue band with a three-cell strip under a gold top rule and rule dividers. It stacks below 760px.
+- **Contact:** sand band with the email panel or form and firm details at 1.5fr / 0.8fr, stacking below 900px.
+- **Footer:** a pale blue brand row over a three-part ink-navy legal row. Both stack below 860px.
 
 **The Portal Frame Rule.** Group-level pages keep the corporate frame: two-row header, breadcrumbs, and the section sidebar on the left.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes only from ground changes (white versus grey band, navy fills) and hairline rules. One soft shadow exists, and it frames a raster screenshot so it reads as an object. The button's double ring and the form cell's focus edge are inset strokes drawn with box-shadow. They are not elevation.
+The system is flat. Depth comes only from ground changes (white, pale blue, sand and navy) and hairline rules. One soft shadow exists, and it frames a raster screenshot so it reads as an object. The button's double ring and the form cell's focus edge are inset strokes drawn with box-shadow. They are not elevation.
 
 ### Shadow Vocabulary
 - **Proof Frame** (`box-shadow: 0 18px 40px -26px rgba(26, 48, 80, 0.5)`): a framed raster screenshot inside division content.
@@ -254,19 +258,19 @@ Corners are square (0px) on every interface surface: header, bands, tiles, butto
 A solid navy badge with an inner keyline, like an embossed seal.
 - **Shape:** square, min-height 52px, padding 0 22px, condensed uppercase label with the drawn arrow at 1.1em.
 - **Primary:** navy fill, white text, Double Ring. On hover it shifts to ink navy and the keyline turns solid white (0.2s). Used for the division intro CTA and the form submit.
-- **Focus:** a 2px navy outline at a 3px offset, site-wide.
+- **Focus:** a 2px outline at a 3px offset, in navy on light grounds and gold on navy.
 
 ### Action Link
 - A navy condensed link with a 1.5px underline border. On hover the underline thickens to 3px and the icon slides 3px (0.25s, cubic-bezier(0.16, 1, 0.3, 1)).
 
 ### Navigation
-- **Utility row:** caption-size navy links, underlined on hover.
-- **Main menu:** IBM Plex Sans 500 navy items with a 2px transparent underline. On hover the underline shows in rule colour. The current item turns gold-deep-text with a gold underline.
-- **Sidebar:** rule-separated rows at 0.9375rem (9px 12px padding). Hover fills them with band grey, and the active row is gold-deep-text 600. Division sub-items are indented 28px, in Plex at 0.875rem and 0.08em. Below the list sits a ruled contact box with a 32px stroke envelope icon. Its border turns navy on hover.
+- **Utility row:** caption-size pale blue links on navy, underlined on hover.
+- **Main menu:** IBM Plex Sans 500 white items on navy with a 2px transparent underline. Hover reveals a light blue underline. The current item and its underline use gold-on-navy.
+- **Sidebar:** rule-separated rows at 0.9375rem (9px 12px padding). Hover fills them with shoal blue, and the active row is gold-deep-text 600. Division sub-items are indented 28px, in Plex at 0.875rem and 0.08em. Below the list sits a sand contact box with a 32px stroke envelope icon. Its border turns navy on hover.
 - **Footer brand row:** division marks in Mark Small, underlined in gold on hover.
 
 ### Area Tile (signature)
-- **Structure:** a 16:9 band-grey field holding the division's line drawing (notes and leaders hidden), over a navy bar with the mark (white, ampersand in gold-on-navy), the plain name at 0.8125rem in white at 82%, and a gold-on-navy double chevron (26px, stroke 2.4).
+- **Structure:** a 16:9 blue or sand field holding the division's line drawing (notes and leaders hidden), over a navy bar with the mark (white, ampersand in gold-on-navy), the plain name at 0.8125rem in white at 82%, and a gold-on-navy double chevron (26px, stroke 2.4).
 - **Hover:** the drawing scales to 1.05 (0.5s, cubic-bezier(0.16, 1, 0.3, 1)), the bar darkens to ink navy (0.25s), and the chevron slides 4px.
 - **Shape:** square, no border, no shadow.
 
@@ -296,7 +300,7 @@ A solid navy badge with an inner keyline, like an embossed seal.
 ### Do:
 - **Do** keep the portal frame on group pages: two-row header, breadcrumbs, 240px section sidebar.
 - **Do** set every division and group mark in Plex capitals at 0.12–0.14em with the italic ampersand in the ground-matched gold.
-- **Do** build on white with band grey (#f2f3f5) for secondary bands, and separate content with rule and rule-soft hairlines.
+- **Do** use broad navy, pale blue and sand surfaces in their assigned roles. Separate content with rule and rule-soft hairlines.
 - **Do** use gold-deep-text, not gold, when gold has to be read as text on a light ground.
 - **Do** show hover as tone, offset or clipped scale (tile bar to ink navy, diagram quarter 6px outward, drawing to 1.05), never as lift.
 - **Do** mark illustrative drawings as such and show missing facts with the draft marker.

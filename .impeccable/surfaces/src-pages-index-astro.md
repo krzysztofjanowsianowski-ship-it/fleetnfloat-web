@@ -21,11 +21,11 @@ Strona główna (`src/pages/index.astro`) jako wizytówka grupy oraz cztery stro
 
 THESIS: Strona główna w układzie korporacyjnego serwisu grupy kapitałowej (wzór wskazany przez użytkownika: grupapolsatplus.pl, „W skrócie” i „Obszary działalności”), wypełniony identyfikacją FLEET&FLOAT. Odrzuca stylizowane wizytówki i landing page; ma wyglądać jak rzetelny serwis grupy.
 
-OWN-WORLD: Białe tło, jasnoszare pasy #F2F3F5, granat #203A5F i złoto z logo. Dwurzędowy nagłówek (linki pomocnicze, logo + menu), okruszki, menu boczne sekcji. Znaki działów w notacji logo: wersaliki Bodoni ze złotym kursywnym ampersandem; tekst Barlow.
+OWN-WORLD: Granatowy nagłówek i stopka, jasnoniebieskie tło przeglądu grupy i nagłówków działów, piaskowy pas kontaktu. Kafle łączą niebieskie i piaskowe pola rysunków z granatowymi belkami. Dwurzędowy nagłówek (linki pomocnicze, logo + menu), okruszki, menu boczne sekcji. Znaki działów w notacji logo: wersaliki Bodoni ze złotym kursywnym ampersandem; tekst Barlow.
 
 STORY: Odwiedzający czyta krótkie „W skrócie”, widzi na diagramie cztery działy wokół sygnetu, czyta akapit o wspólnym standardzie, a w „Obszarach działalności” wybiera kafel działu.
 
-FIRST VIEWPORT: Nagłówek z logo i menu (O grupie, F&F LEASE, F&F.IT, F&F HOMES, F&F HR), okruszki, menu boczne po lewej; w treści „W skrócie”, pogrubiony szary akapit „Grupa F&F prowadzi działania…”, „W skład grupy należą:” i okrągły diagram: cztery ćwiartki w granacie i złocie z nazwami działów, sygnet w środku, napis na pierścieniu.
+FIRST VIEWPORT: Nagłówek z logo i menu (O grupie, F&F LEASE, F&F.IT, F&F HOMES, F&F HR), okruszki, menu boczne po lewej; w treści „W skrócie”, pogrubiony granatowy akapit „Grupa F&F prowadzi działania…”, „W skład grupy należą:” i okrągły diagram: cztery ćwiartki w granacie i złocie z nazwami działów, sygnet w środku, napis na pierścieniu.
 
 FORM: Serwis grupy kapitałowej, przypięty przez brief użytkownika (redesign po odrzuceniu wizytówki i wersji w brązie). Interakcja sygnaturowa: ćwiartka diagramu na najechanie wysuwa się na zewnątrz i rozjaśnia; kafel obszaru przybliża rysunek, ciemnieje pasek, strzałki się przesuwają.
 

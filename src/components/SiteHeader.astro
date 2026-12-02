@@ -15,7 +15,7 @@ const menu = [{ href: "/", label: "O grupie" }, ...dzialy.map((d) => ({ href: d.
     </div>
     <div class="main">
       <a class="brand" href="/" aria-label="F&F GROUP, strona główna">
-        <img src="/brand/logo.svg" alt="" width="2075" height="496" />
+        <img src="/brand/logo-na-granacie.svg" alt="" width="2075" height="496" />
       </a>
       <nav aria-label="Menu główne">
         <ul>
@@ -36,8 +36,9 @@ const menu = [{ href: "/", label: "O grupie" }, ...dzialy.map((d) => ({ href: d.
 
 <style>
   .site-header {
-    background: #fff;
-    border-bottom: 1px solid var(--rule);
+    --focus-ring: var(--gold-on-navy);
+    background: var(--navy);
+    border-bottom: 1px solid var(--gold-on-navy);
   }
 
   .util {
@@ -49,7 +50,7 @@ const menu = [{ href: "/", label: "O grupie" }, ...dzialy.map((d) => ({ href: d.
   }
 
   .util a {
-    color: var(--navy);
+    color: var(--blue-wash);
     text-decoration: none;
   }
 
@@ -83,19 +84,19 @@ const menu = [{ href: "/", label: "O grupie" }, ...dzialy.map((d) => ({ href: d.
     display: block;
     padding: 6px 0;
     font: 500 clamp(1rem, 1.3vw, 1.1875rem) / 1.2 var(--sans);
-    color: var(--navy);
+    color: var(--paper);
     text-decoration: none;
     border-bottom: 2px solid transparent;
     transition: border-color 0.2s, color 0.2s;
   }
 
   ul a:hover {
-    border-color: var(--rule);
+    border-color: var(--shoal);
   }
 
   ul a[aria-current="page"] {
-    color: var(--gold-deep-text);
-    border-color: var(--gold);
+    color: var(--gold-on-navy);
+    border-color: currentColor;
   }
 
   @media (max-width: 900px) {

@@ -21,61 +21,63 @@ const rysunki = {
   title="F&F GROUP · FLEET&FLOAT · F&F LEASE, F&F.IT, F&F HOMES, F&F HR"
   description="Grupa F&F (FLEET&FLOAT): wynajem pojazdów, oprogramowanie dla firm, houseboaty i domy BYGGA oraz kadry i administracja."
 >
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Okruszki"><span>Strona główna</span><span aria-hidden="true">»</span><span>O grupie</span></nav>
-  </div>
+  <div class="group-content">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Okruszki"><span>Strona główna</span><span aria-hidden="true">»</span><span>O grupie</span></nav>
+    </div>
 
-  <div class="wrap layout">
-    <Sidebar />
+    <div class="wrap layout">
+      <Sidebar />
 
-    <div class="content">
-      <section id="w-skrocie" aria-labelledby="w-skrocie-tytul">
-        <h1 id="w-skrocie-tytul">W skrócie</h1>
-        <p class="statement">
-          Grupa F&F prowadzi działania w czterech obszarach: wynajem pojazdów, oprogramowanie dla firm, houseboaty,
-          domy i inwestycje oraz praca tymczasowa, outsourcing pracowniczy i usługi kadrowe.
-        </p>
-        <p class="statement sub">W skład grupy należą:</p>
-        <GroupDiagram />
-        <p class="mission">
-          Każdym obszarem zajmuje się osobny dział, a łączy je jedna marka FLEET&FLOAT i ten sam standard pracy:
-          konkretnie, rzetelnie i z dbałością o jakość, niezależnie od tego, czy firma wynajmuje pojazd, zamawia
-          oprogramowanie, kupuje dom czy powierza nam sprawy kadrowe.
-        </p>
-      </section>
+      <div class="content">
+        <section id="w-skrocie" aria-labelledby="w-skrocie-tytul">
+          <h1 id="w-skrocie-tytul">W skrócie</h1>
+          <p class="statement">
+            Grupa F&F prowadzi działania w czterech obszarach: wynajem pojazdów, oprogramowanie dla firm, houseboaty,
+            domy i inwestycje oraz praca tymczasowa, outsourcing pracowniczy i usługi kadrowe.
+          </p>
+          <p class="statement sub">W skład grupy należą:</p>
+          <GroupDiagram />
+          <p class="mission">
+            Każdym obszarem zajmuje się osobny dział, a łączy je jedna marka FLEET&FLOAT i ten sam standard pracy:
+            konkretnie, rzetelnie i z dbałością o jakość, niezależnie od tego, czy firma wynajmuje pojazd, zamawia
+            oprogramowanie, kupuje dom czy powierza nam sprawy kadrowe.
+          </p>
+        </section>
 
-      <section id="obszary" class="areas" aria-labelledby="obszary-tytul">
-        <h2 id="obszary-tytul">Obszary działalności</h2>
-        <p class="hint">Przejdź do odpowiedniego działu.</p>
-        <ul class="tiles">
-          {
-            dzialy.map((d) => {
-              const Rysunek = rysunki[d.id];
-              return (
-                <li>
-                  <a class="tile" href={d.href}>
-                    <span class="t-img" aria-hidden="true">
-                      <Rysunek podpis={false} />
-                    </span>
-                    <span class="t-bar">
-                      <span class="t-label">
-                        <span class="t-mark">
-                          F<span class="amp">&amp;</span>F{d.sufiks}
-                        </span>
-                        <span class="t-name">{d.nazwa}</span>
+        <section id="obszary" class="areas" aria-labelledby="obszary-tytul">
+          <h2 id="obszary-tytul">Obszary działalności</h2>
+          <p class="hint">Przejdź do odpowiedniego działu.</p>
+          <ul class="tiles">
+            {
+              dzialy.map((d) => {
+                const Rysunek = rysunki[d.id];
+                return (
+                  <li data-division={d.id}>
+                    <a class="tile" href={d.href}>
+                      <span class="t-img" aria-hidden="true">
+                        <Rysunek podpis={false} />
                       </span>
-                      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 5l7 7-7 7M12 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </a>
-                </li>
-              );
-            })
-          }
-        </ul>
-        <p class="note">Rysunki są poglądowe.</p>
-      </section>
+                      <span class="t-bar">
+                        <span class="t-label">
+                          <span class="t-mark">
+                            F<span class="amp">&amp;</span>F{d.sufiks}
+                          </span>
+                          <span class="t-name">{d.nazwa}</span>
+                        </span>
+                        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M5 5l7 7-7 7M12 5l7 7-7 7" />
+                        </svg>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+          <p class="note">Rysunki są poglądowe.</p>
+        </section>
+      </div>
     </div>
   </div>
 
@@ -83,6 +85,10 @@ const rysunki = {
 </Base>
 
 <style>
+  .group-content {
+    background: var(--blue-wash);
+  }
+
   .crumbs {
     display: flex;
     gap: 12px;
@@ -111,7 +117,7 @@ const rysunki = {
     margin: 24px auto 0;
     text-align: center;
     font: 600 clamp(1.0625rem, 1.4vw, 1.1875rem) / 1.55 var(--sans);
-    color: #5b6b80;
+    color: var(--navy-soft);
   }
 
   .statement.sub {
@@ -159,8 +165,13 @@ const rysunki = {
     place-items: center;
     aspect-ratio: 16 / 9;
     padding: 6% 12%;
-    background: var(--beige);
+    background: var(--shoal);
     overflow: hidden;
+  }
+
+  [data-division="homes"] .t-img,
+  [data-division="hr"] .t-img {
+    background: var(--gold-wash);
   }
 
   .t-img :global(figure) {
