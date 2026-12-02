@@ -181,6 +181,6 @@ export const scaniaR450 = {
     { okres: "1–3 dni", cena: 560, jednostka: "za dobę" },
     { okres: "4–12 dni", cena: 540, jednostka: "za dobę" },
     { okres: "13–30 dni", cena: 520, jednostka: "za dobę" },
-    { okres: "Powyżej 30 dni", cena: 10000, jednostka: "miesięcznie", uwaga: "Pakiet serwisowy w cenie" },
+    { okres: "Powyżej 30 dni", cena: "Ustalane indywidualnie", uwaga: "Pakiet serwisowy w cenie" },
   ],
 };

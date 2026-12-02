@@ -68,7 +68,7 @@ const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PL
               <tr>
                 <th scope="row">{okres}</th>
                 <td>
-                  {stawka.format(cena)} {jednostka}
+                  {typeof cena === "number" ? `${stawka.format(cena)} ${jednostka}` : cena}
                   {uwaga && <span class="price-note">{uwaga}</span>}
                 </td>
               </tr>
