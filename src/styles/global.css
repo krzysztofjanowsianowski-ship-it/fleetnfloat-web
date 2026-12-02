@@ -11,6 +11,9 @@
   --deep: #ffffff; /* tło strony */
   --beige: #f2f3f5;
   --paper: #ffffff;
+  --intro-gradient:
+    radial-gradient(ellipse at top right, color-mix(in srgb, var(--gold-wash) 75%, transparent), transparent 65%),
+    linear-gradient(135deg, color-mix(in srgb, var(--shoal) 88%, transparent), color-mix(in srgb, var(--blue-wash) 55%, transparent) 52%, transparent);
   --grey: #e6e8ec; /* linie i tła kafli */
   --rule: rgba(32, 58, 95, 0.2);
   --rule-soft: rgba(32, 58, 95, 0.12);
