@@ -21,7 +21,7 @@ Strona główna (`src/pages/index.astro`) jako wizytówka grupy oraz cztery stro
 
 THESIS: Strona główna w układzie korporacyjnego serwisu grupy kapitałowej (wzór wskazany przez użytkownika: grupapolsatplus.pl, „W skrócie” i „Obszary działalności”), wypełniony identyfikacją FLEET&FLOAT. Odrzuca stylizowane wizytówki i landing page; ma wyglądać jak rzetelny serwis grupy.
 
-OWN-WORLD: Granatowy nagłówek i stopka, półprzezroczysty błękitno-piaskowy gradient w tle przeglądu grupy i nagłówków działów, piaskowy pas kontaktu. Kafle łączą niebieskie i piaskowe pola rysunków z granatowymi belkami. Dwurzędowy nagłówek (linki pomocnicze, logo + menu), okruszki, menu boczne sekcji. Znaki działów w notacji logo: wersaliki IBM Plex Sans ze złotym kursywnym ampersandem.
+OWN-WORLD: Granatowy nagłówek i stopka, duże półprzezroczyste błękitne i piaskowe koła i pierścienie, przycięte na krawędziach tła przeglądu grupy i nagłówków działów, piaskowy pas kontaktu. Kafle łączą niebieskie i piaskowe pola rysunków z granatowymi belkami. Dwurzędowy nagłówek (linki pomocnicze, logo + menu), okruszki, menu boczne sekcji. Znaki działów w notacji logo: wersaliki IBM Plex Sans ze złotym kursywnym ampersandem.
 
 STORY: Odwiedzający czyta krótkie „W skrócie”, widzi na diagramie cztery działy wokół sygnetu, czyta akapit o wspólnym standardzie, a w „Obszarach działalności” wybiera kafel działu.
 

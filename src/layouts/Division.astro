@@ -23,7 +23,7 @@ const pozostale = dzialy.filter((d) => d.id !== id);
 ---
 
 <Base title={podstrona ? `${podstrona.nazwa} · ${dzial.marka} · ${firma.grupa}` : `${dzial.marka} · ${dzial.nazwa} · ${firma.grupa}`} description={`${dzial.marka}: ${dzial.krotko}`}>
-  <section class="intro">
+  <section class="intro intro-backdrop">
     <div class="wrap">
       <div class="intro-grid">
         <div>
@@ -88,7 +88,6 @@ const pozostale = dzialy.filter((d) => d.id !== id);
 <style>
   .intro {
     padding: 0 0 clamp(36px, 5vw, 64px);
-    background: var(--intro-gradient) var(--paper);
     border-bottom: 1px solid var(--rule);
   }
 

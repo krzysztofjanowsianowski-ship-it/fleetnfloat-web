@@ -149,7 +149,7 @@ components:
 
 The site works like a capital group's corporate portal: a page with a navy two-row header, breadcrumbs, a section sidebar, and content laid out in plain ruled blocks. What makes it FLEET&FLOAT is the ink. Navy and gold come straight from the logo files, and every division name in a brand position is set the way the logo sets it, in IBM Plex Sans capitals spaced wide with an italic gold ampersand. Explanatory text is plain IBM Plex Sans.
 
-Density is orderly and informational rather than theatrical. Navy frames the page at the header and legal footer. The group overview and division introductions use a translucent blue and sand gradient. A pale blue band holds the related divisions. Sand marks contact, while white keeps dense content and forms readable. The signature object is the group diagram on the home page: four quarter-circle segments in navy and gold tones around the light-ground sygnet, with text set around the ring. Depth is almost absent. Corners are square, surfaces stay flat, and interaction shows as a change of tone, position or scale rather than as lift.
+Density is orderly and informational rather than theatrical. Navy frames the page at the header and legal footer. The group overview and division introductions use large, cropped translucent circles and rings in blue and sand. A pale blue band holds the related divisions. Sand marks contact, while white keeps dense content and forms readable. The signature object is the group diagram on the home page: four quarter-circle segments in navy and gold tones around the light-ground sygnet, with text set around the ring. Depth is almost absent. Corners are square, surfaces stay flat, and interaction shows as a change of tone, position or scale rather than as lift.
 
 The brand assets are binding: the logo files and the sygnet are used as supplied, in the colours of their ground.
 
@@ -177,7 +177,7 @@ Navy and gold come from the logo. Pale blue, sand and white establish the sectio
 ### Neutral
 - **White** (deep, paper): both tokens resolve to white. `deep` is the page ground and the fill inside line drawings. `paper` is the sheet fill for the form, the screenshot frame and the hover of other-division cells.
 - **Pale Blue** (blue-wash): related divisions, footer brand row and secondary text on navy.
-- **Intro gradient** (intro-gradient): translucent blue and sand over white, shared by the group overview and division introductions.
+- **Intro backdrop** (intro-backdrop): translucent blue and sand circles and rings over white, cropped at the edges of the group overview and division introductions.
 - **Sand** (gold-wash): contact section, sidebar contact link and HOMES/HR tile illustration fields.
 - **Shoal Blue** (shoal): LEASE/IT tile illustration fields, sidebar hover, footer label and water in the houseboat drawing.
 - **Band Grey** (beige): secondary content panels and form focus fill.
@@ -221,14 +221,14 @@ Navy and gold come from the logo. Pale blue, sand and white establish the sectio
 
 ## Layout
 
-There is one centred container (1240px max) with a fluid gutter (clamp(20px, 4vw, 48px)). Bands run full-bleed: a navy header, gradient introductions, a sand contact band and a pale blue brand row over the ink-navy legal footer. Division reading sections use white. Major bands are spaced by one fluid step (clamp(72px, 9vw, 128px)).
+There is one centred container (1240px max) with a fluid gutter (clamp(20px, 4vw, 48px)). Bands run full-bleed: a navy header, introductions with circular backdrops, a sand contact band and a pale blue brand row over the ink-navy legal footer. Division reading sections use white. Major bands are spaced by one fluid step (clamp(72px, 9vw, 128px)).
 
 - **Header:** two rows. A right-aligned utility row (caption size) sits above the logo (clamp(44px, 4.4vw, 58px) high) and the main menu, closed by a rule. Below 900px the logo and menu stack and the utility row aligns left.
 - **Crumbs:** a caption-size row with "»" separators between rules, directly under the header.
 - **Group page:** a 240px sidebar beside the content (gap clamp(32px, 4vw, 56px)). The sidebar hides below 900px.
 - **Home content:** headline, centred statement, the group diagram (max 600px, centred), an italic mission paragraph (max 46em), then a rule and the areas grid.
 - **Area tiles:** a 2-column grid with a 28px gap that becomes one column below 600px.
-- **Division intro:** a blue and sand gradient, with crumbs, the mark heading, lead and primary button on the left, and the light-ground sygnet (clamp(120px, 13vw, 180px)) on the right. The sygnet hides below 760px.
+- **Division intro:** a blue and sand circular backdrop, with crumbs, the mark heading, lead and primary button on the left, and the light-ground sygnet (clamp(120px, 13vw, 180px)) on the right. The sygnet hides below 760px.
 - **Split:** division content at 1.2fr / 0.8fr with a sticky side figure (top 112px). It becomes one column below 900px with the figure capped at 36rem. The IT page reweights it to 0.9fr / 1.1fr for its screenshot.
 - **Other divisions:** a pale blue band with a three-cell strip under a gold top rule and rule dividers. It stacks below 760px.
 - **Contact:** sand band with the email panel or form and firm details at 1.5fr / 0.8fr, stacking below 900px.

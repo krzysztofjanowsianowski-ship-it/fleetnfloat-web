@@ -11,9 +11,6 @@
   --deep: #ffffff; /* tło strony */
   --beige: #f2f3f5;
   --paper: #ffffff;
-  --intro-gradient:
-    radial-gradient(ellipse at top right, color-mix(in srgb, var(--gold-wash) 75%, transparent), transparent 65%),
-    linear-gradient(135deg, color-mix(in srgb, var(--shoal) 88%, transparent), color-mix(in srgb, var(--blue-wash) 55%, transparent) 52%, transparent);
   --grey: #e6e8ec; /* linie i tła kafli */
   --rule: rgba(32, 58, 95, 0.2);
   --rule-soft: rgba(32, 58, 95, 0.12);
@@ -30,6 +27,31 @@
   accent-color: var(--navy);
   caret-color: var(--navy);
   scrollbar-color: var(--navy-soft) var(--deep);
+}
+
+.intro-backdrop {
+  --gold-circle-size: clamp(450px, 51vw, 840px);
+  --blue-circle-size: clamp(560px, 59vw, 960px);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle closest-side,
+      color-mix(in srgb, var(--gold-wash) 65%, transparent) 71%, transparent 71.3% 82%,
+      color-mix(in srgb, var(--gold) 32%, transparent) 82.3% 82.8%, transparent 83.1% 94%,
+      color-mix(in srgb, var(--gold) 24%, transparent) 94.3% 94.7%, transparent 95%),
+    radial-gradient(circle closest-side,
+      color-mix(in srgb, var(--shoal) 58%, transparent) 80%, transparent 80.3% 90%,
+      color-mix(in srgb, var(--navy) 15%, transparent) 90.3% 90.7%, transparent 91%);
+  background-repeat: no-repeat;
+  background-size: var(--gold-circle-size) var(--gold-circle-size),
+    var(--blue-circle-size) var(--blue-circle-size);
+  background-position: right clamp(-400px, -24vw, -190px) top -155px,
+    left clamp(-460px, -26vw, -340px) top -96px;
+}
+
+@media (max-width: 760px) {
+  .intro-backdrop {
+    background-position: right -255px top -108px, left -400px top 130px;
+  }
 }
 
 *,
