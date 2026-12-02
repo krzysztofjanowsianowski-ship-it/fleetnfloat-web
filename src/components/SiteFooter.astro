@@ -35,7 +35,7 @@ const rok = new Date().getFullYear();
       <p class="links">
         <a href="/#kontakt">Kontakt</a>
         <a href={`mailto:${firma.email}`}>{firma.email}</a>
-        {firma.politykaPrywatnosci ? <a href={firma.politykaPrywatnosci}>Polityka prywatności</a> : <span class="draft">[polityka prywatności do uzupełnienia]</span>}
+        {firma.politykaPrywatnosci && <a href={firma.politykaPrywatnosci}>Polityka prywatności</a>}
       </p>
     </div>
   </div>
@@ -120,7 +120,8 @@ const rok = new Date().getFullYear();
 
   .links {
     display: flex;
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 6px 18px;
   }
 
   .links a {

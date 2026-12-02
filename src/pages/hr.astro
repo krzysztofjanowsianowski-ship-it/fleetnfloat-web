@@ -2,6 +2,7 @@
 import Division from "../layouts/Division.astro";
 import Arrow from "../components/Arrow.astro";
 import { obszaryHr, porownanie } from "../data/hr";
+import { firma } from "../data/firma";
 ---
 
 <Division
@@ -40,10 +41,8 @@ import { obszaryHr, porownanie } from "../data/hr";
               <li>{p}</li>
             ))}
           </ul>
-          {o.id === "praca-tymczasowa" && (
-            <p class="fine">
-              Numer wpisu do rejestru agencji zatrudnienia (KRAZ): <span class="draft">[numer KRAZ do uzupełnienia]</span>
-            </p>
+          {o.id === "praca-tymczasowa" && firma.kraz && (
+            <p class="fine">Numer wpisu do rejestru agencji zatrudnienia (KRAZ): {firma.kraz}</p>
           )}
           {o.id === "kadry" && <p class="fine">Przykładowy zakres. Dokładny zakres obsługi ustalamy z każdą firmą.</p>}
         </div>
