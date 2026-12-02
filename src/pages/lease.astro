@@ -3,6 +3,7 @@ import Division from "../layouts/Division.astro";
 import CarIllustration from "../components/CarIllustration.astro";
 import AvailabilityCalendar from "../components/AvailabilityCalendar.astro";
 import Arrow from "../components/Arrow.astro";
+import Sygnet from "../components/Sygnet.astro";
 import { flota, formyNajmu, cennik, scaniaR450 } from "../data/flota";
 
 const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 2, minimumFractionDigits: 0 });
@@ -12,6 +13,20 @@ const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PL
   id="lease"
   lead="Oferujemy najem okazjonalny samochodów osobowych, najem krótko- i długoterminowy samochodów osobowych i ciągników siodłowych oraz leasing operacyjny i finansowy. Udostępniamy pojazdy z własnej floty, a jeśli klient sam wybierze pojazd, finansujemy jego zakup."
 >
+  <span slot="heading" class="lease-heading">
+    <Sygnet class="lease-heading-sygnet" />
+    <span>Fund <span class="lease-amp">&amp;</span> Lease</span>
+  </span>
+  <img
+    slot="intro-media"
+    class="lease-hero-photo"
+    src="/flota/scania-r450/scania-r450.webp"
+    alt="Biały ciągnik siodłowy Scania R450"
+    width="1440"
+    height="1080"
+    fetchpriority="high"
+  />
+
   <section aria-label="Formy najmu">
     <ul class="offers">
       {
@@ -137,6 +152,31 @@ const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PL
 </Division>
 
 <style>
+  .lease-heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 2vw, 24px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lease-heading :global(.lease-heading-sygnet) {
+    display: block;
+    flex: none;
+    width: clamp(52px, 7vw, 100px);
+  }
+
+  .lease-amp {
+    color: var(--gold-deep-text);
+  }
+
+  .lease-hero-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 24px;
+  }
+
   .offers {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -338,6 +378,10 @@ const stawka = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PL
   }
 
   @media (max-width: 600px) {
+    .lease-hero-photo {
+      margin-top: 0;
+    }
+
     .offers,
     .cars,
     .truck {

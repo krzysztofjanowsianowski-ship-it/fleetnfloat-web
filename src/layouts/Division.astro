@@ -20,20 +20,21 @@ const { id, lead, podstrona, zakladki } = Astro.props;
 const dzial = dzialy.find((d) => d.id === id)!;
 const sciezka = Astro.url.pathname;
 const pozostale = dzialy.filter((d) => d.id !== id);
+const maMedia = Astro.slots.has("intro-media");
 ---
 
 <Base title={podstrona ? `${podstrona.nazwa} · ${dzial.marka} · ${firma.grupa}` : `${dzial.marka} · ${dzial.nazwa} · ${firma.grupa}`} description={`${dzial.marka}: ${dzial.krotko}`}>
   <section class="intro">
     <div class="wrap">
-      <div class="intro-grid">
+      <div class:list={["intro-grid", { "intro-grid--media": maMedia }]}>
         <div>
           <nav class="crumbs" aria-label="Okruszki"><a href="/">Strona główna</a><span aria-hidden="true">»</span><a href="/#obszary">Obszary działalności</a><span aria-hidden="true">»</span>{podstrona ? <><a href={dzial.href}>{dzial.marka}</a><span aria-hidden="true">»</span><span>{podstrona.nazwa}</span></> : <span>{dzial.marka}</span>}</nav>
-          <h1><Mark sufiks={dzial.sufiks} /></h1>
+          <h1><slot name="heading"><Mark sufiks={dzial.sufiks} /></slot></h1>
           <p class="lead">{(podstrona || id !== "lease") && <strong>{podstrona?.nazwa ?? dzial.nazwa}.</strong>} {lead}</p>
           {/* F&F LEASE: bez przycisku „Zapytaj o termin” w nagłówku. */}
           {id !== "lease" && <a class="button" href="#kontakt">{podstrona?.akcja ?? dzial.akcja} <Arrow /></a>}
         </div>
-        <Sygnet class="intro-sygnet" />
+        <slot name="intro-media"><Sygnet class="intro-sygnet" /></slot>
       </div>
     </div>
   </section>
@@ -92,6 +93,11 @@ const pozostale = dzialy.filter((d) => d.id !== id);
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 48px;
     align-items: center;
+  }
+
+  .intro-grid--media {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
   }
 
   .intro :global(.intro-sygnet) {
@@ -236,6 +242,14 @@ const pozostale = dzialy.filter((d) => d.id !== id);
 
     .intro :global(.intro-sygnet) {
       display: none;
+    }
+
+    .intro-grid--media {
+      gap: 20px;
+    }
+
+    .intro-grid--media .lead {
+      margin-bottom: 0;
     }
 
     .others ul {
